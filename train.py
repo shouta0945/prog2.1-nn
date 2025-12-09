@@ -3,6 +3,7 @@ from torch import nn
 from torch.utils.data import DataLoader
 from torchvision import datasets, transforms
 import matplotlib.pyplot as plt
+import time
 
 from models import MyNet, train_one_epoch, valid_one_epoch
 
@@ -41,9 +42,16 @@ train_acc_list = []
 val_acc_list = []
 
 for epoch in range(1, n_epochs + 1):
+    print(f"epoch {epoch}/{n_epochs}")
+
+    time_start = time.time()
+
     train_loss, train_acc = train_one_epoch(
         model, train_loader, criterion, optimizer, device
     )
+
+    time_end = time.time()
+    print(f"  training loss: {train_loss:.4f} ({time_end - time_start:.2f}s)")
 
     val_loss, val_acc = valid_one_epoch(
         model, test_loader, criterion, device
@@ -54,9 +62,7 @@ for epoch in range(1, n_epochs + 1):
     train_acc_list.append(train_acc)
     val_acc_list.append(val_acc)
 
-    print(f"[Epoch {epoch:02d}]  "
-          f"train_loss: {train_loss:.4f},  val_loss: {val_loss:.4f},  "
-          f"train_acc: {train_acc:.4f},  val_acc: {val_acc:.4f}")
+    print(f"  val loss: {val_loss:.4f}, train acc: {train_acc:.4f}, val acc: {val_acc:.4f}")
 
 epochs = list(range(1, n_epochs + 1))
 
@@ -67,7 +73,6 @@ plt.plot(epochs, train_loss_list, label="train loss")
 plt.plot(epochs, val_loss_list, label="val loss")
 plt.xlabel("epochs")
 plt.ylabel("loss")
-plt.title("Loss Curve")
 plt.grid()
 plt.legend()
 
@@ -76,10 +81,10 @@ plt.plot(epochs, train_acc_list, label="train acc")
 plt.plot(epochs, val_acc_list, label="val acc")
 plt.xlabel("epochs")
 plt.ylabel("accuracy")
-plt.title("Accuracy Curve")
 plt.grid()
 plt.legend()
 
 plt.tight_layout()
 plt.show()
+
 
