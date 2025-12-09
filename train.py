@@ -51,11 +51,16 @@ for epoch in range(1, n_epochs + 1):
     )
 
     time_end = time.time()
-    print(f"  training loss: {train_loss:.4f} ({time_end - time_start:.3f}s)")
+    print(f"  training loss: {train_loss:.3f} ({time_end - time_start:.3f}s)")
+
+    time_start = time.time()
 
     val_loss, val_acc = valid_one_epoch(
         model, test_loader, criterion, device
     )
+
+    time_end = time.time()
+    print(f"  training loss: {train_loss:.3f} ({time_end - time_start:.3f}s)")
 
     train_loss_list.append(train_loss)
     val_loss_list.append(val_loss)
